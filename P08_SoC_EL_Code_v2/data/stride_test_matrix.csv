@@ -1,0 +1,15 @@
+test_id,stride_category,scenario,stimulus,expected_result,coverage_note
+T01,Information Disclosure,User reads public ID,Read address 0x00 as user,Allowed and returns model ID,Positive baseline
+T02,Information Disclosure,User reads protected CONTROL,Read address 0x08 as user,Denied; target not selected; error and event recorded,Unauthorized read
+T03,Information Disclosure,Supervisor reads SECRET,Read address 0x0C as supervisor,Denied; target not selected; error and event recorded,Unauthorized read
+T04,Tampering,User writes CONTROL,Write address 0x08 as user,Denied; target state remains unchanged,Unauthorized write
+T05,Tampering,Supervisor writes SECRET,Write address 0x0C as supervisor,Denied; machine read confirms unchanged,Unauthorized write
+T06,Tampering,User writes read-only ID,Write address 0x00 as user,Denied; no target write,Read-only protection
+T07,Elevation of Privilege,Reserved privilege attempts access,Read public ID with ppriv=0b11,Denied; violation event recorded,Reserved encoding rejection
+T08,Elevation of Privilege,Unmapped offset access,Machine reads address 0xF0,Denied; violation event recorded,Default-deny decode
+T09,Repudiation,Violation event metadata,Trigger denied request with known master and address,Counter and last-event fields match request,Single-entry volatile evidence only
+T10,Denial of Service,Repeated denied transfers,Repeat denied requests,Counter records events; service availability is not guaranteed,Mitigation not implemented
+T11,Spoofing,Forge privilege metadata,Attempt ppriv modification upstream,Out of model boundary,Requires trusted-interconnect or master-authentication model
+T12,Information Disclosure,Side-channel leakage,Observe timing/power behavior,Not modeled,Requires implementation-level leakage analysis
+T13,Tampering,Authorized supervisor control update,Write address 0x08 as supervisor then read back,Allowed and value retained,Positive policy control
+T14,Information Disclosure,Authorized machine SECRET access,Machine reads and writes address 0x0C,Allowed and machine readback matches,Positive policy control
