@@ -1,0 +1,15 @@
+Tool: Icarus Verilog 14.0 development build
+Command: iverilog -g2012 -s tb_soc_ip_secure_wrapper -o "P08_SoC_EL_Code\build\soc_security_tb_sva.vvp" "P08_SoC_EL_Code\rtl\soc_ip_secure_wrapper.sv" "P08_SoC_EL_Code\tb\tb_soc_ip_secure_wrapper.sv"
+Exit code: 12
+P08_SoC_EL_Code\rtl\soc_ip_secure_wrapper.sv:47: syntax error
+P08_SoC_EL_Code\rtl\soc_ip_secure_wrapper.sv:47: error: Invalid module item.
+P08_SoC_EL_Code\rtl\soc_ip_secure_wrapper.sv:48: syntax error
+P08_SoC_EL_Code\rtl\soc_ip_secure_wrapper.sv:49: error: Invalid module item.
+P08_SoC_EL_Code\rtl\soc_ip_secure_wrapper.sv:50: syntax error
+P08_SoC_EL_Code\rtl\soc_ip_secure_wrapper.sv:52: error: Invalid module item.
+P08_SoC_EL_Code\rtl\soc_ip_secure_wrapper.sv:54: syntax error
+P08_SoC_EL_Code\rtl\soc_ip_secure_wrapper.sv:54: error: Invalid module item.
+P08_SoC_EL_Code\rtl\soc_ip_secure_wrapper.sv:55: syntax error
+P08_SoC_EL_Code\rtl\soc_ip_secure_wrapper.sv:56: error: Invalid module item.
+P08_SoC_EL_Code\rtl\soc_ip_secure_wrapper.sv:57: syntax error
+P08_SoC_EL_Code\rtl\soc_ip_secure_wrapper.sv:59: error: Invalid module item.

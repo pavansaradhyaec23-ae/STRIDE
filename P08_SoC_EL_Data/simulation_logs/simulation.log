@@ -1,0 +1,5 @@
+Tool: C:\iverilog\bin\vvp.exe
+Arguments: "C:\Users\pavan\OneDrive\Documents\MATLAB\P08_SoC_EL_Code\build\soc_security_tb.vvp"
+Exit code: 0
+PASS: 13 transactions, 6 denied accesses
+C:\Users\pavan\OneDrive\Documents\MATLAB\P08_SoC_EL_Code\tb\tb_soc_ip_secure_wrapper.sv:113: $finish called at 280000 (1ps)

@@ -1,0 +1,1010 @@
+Generic RTL synthesis with Yosys WebAssembly
+Yosys package version: 0.71.188-dev.1267
+Run date: 2026-12-10T07:45:48.741Z
+Target: generic internal cells (no FPGA or ASIC technology mapping)
+Assertions: NO_SVA defined; SVA properties are excluded from synthesis.
+
+=== Yosys stdout ===
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.70+188 (git sha1 fe9ad1a83, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+
+[90m-- Running command `read_verilog -sv -DNO_SVA soc_ip_secure_wrapper.sv; hierarchy -check -top soc_ip_secure_wrapper; synth -noabc -top soc_ip_secure_wrapper; stat' --
+[0m
+[1m[36m1. [0m[1m[37mExecuting Verilog-2005 frontend: soc_ip_secure_wrapper.sv
+[0mParsing SystemVerilog input from `soc_ip_secure_wrapper.sv' to AST representation.
+Generating RTLIL representation for module `\soc_ip_secure_wrapper'.
+Generating RTLIL representation for module `\access_control_checker'.
+Generating RTLIL representation for module `\third_party_example_ip'.
+Successfully finished Verilog frontend.
+
+[1m[36m2. [0m[1m[37mExecuting HIERARCHY pass (managing design hierarchy).
+[0m
+[1m[36m2.1. [0m[1m[37mAnalyzing design hierarchy..
+[0mTop module:  \soc_ip_secure_wrapper
+Used module:     \third_party_example_ip
+Used module:     \access_control_checker
+
+[1m[36m2.2. [0m[1m[37mAnalyzing design hierarchy..
+[0mTop module:  \soc_ip_secure_wrapper
+Used module:     \third_party_example_ip
+Used module:     \access_control_checker
+Removed 0 unused modules.
+
+[1m[36m3. [0m[1m[37mExecuting SYNTH pass.
+[0m
+[1m[36m3.1. [0m[1m[37mExecuting HIERARCHY pass (managing design hierarchy).
+[0m
+[1m[36m3.1.1. [0m[1m[37mAnalyzing design hierarchy..
+[0mTop module:  \soc_ip_secure_wrapper
+Used module:     \third_party_example_ip
+Used module:     \access_control_checker
+
+[1m[36m3.1.2. [0m[1m[37mAnalyzing design hierarchy..
+[0mTop module:  \soc_ip_secure_wrapper
+Used module:     \third_party_example_ip
+Used module:     \access_control_checker
+Removed 0 unused modules.
+
+[1m[36m3.2. [0m[1m[37mExecuting PROC pass (convert processes to netlists).
+[0m
+[1m[36m3.2.1. [0m[1m[37mExecuting PROC_CLEAN pass (remove empty switches from decision trees).
+[0mCleaned up 0 empty switches.
+
+[1m[36m3.2.2. [0m[1m[37mExecuting PROC_RMDEAD pass (remove dead branches from decision trees).
+[0mMarked 1 switch rules as full_case in process $soc_ip_secure_wrapper.sv:142$proc$26 in module third_party_example_ip.
+Marked 2 switch rules as full_case in process $soc_ip_secure_wrapper.sv:129$proc$23 in module third_party_example_ip.
+Marked 2 switch rules as full_case in process $soc_ip_secure_wrapper.sv:97$proc$17 in module access_control_checker.
+Marked 1 switch rules as full_case in process $soc_ip_secure_wrapper.sv:62$proc$10 in module soc_ip_secure_wrapper.
+Removed a total of 0 dead cases.
+
+[1m[36m3.2.3. [0m[1m[37mExecuting PROC_PRUNE pass (remove redundant assignments in processes).
+[0mRemoved 1 redundant assignment.
+Promoted 2 assignments to connections.
+
+[1m[36m3.2.4. [0m[1m[37mExecuting PROC_INIT pass (extract init attributes).
+[0m
+[1m[36m3.2.5. [0m[1m[37mExecuting PROC_ARST pass (detect async resets in processes).
+[0mFound async reset \rst_n in `\third_party_example_ip.$soc_ip_secure_wrapper.sv:142$proc$26'.
+Found async reset \rst_n in `\soc_ip_secure_wrapper.$soc_ip_secure_wrapper.sv:62$proc$10'.
+
+[1m[36m3.2.6. [0m[1m[37mExecuting PROC_ROM pass (convert switches to ROMs).
+[0mConverted 0 switches.
+<suppressed ~7 debug messages>
+
+[1m[36m3.2.7. [0m[1m[37mExecuting PROC_MUX pass (convert decision trees to multiplexers).
+[0mCreating decoders for process `\third_party_example_ip.$soc_ip_secure_wrapper.sv:142$proc$26'.
+     1/2: $0\secret_reg[31:0]
+     2/2: $0\control_reg[31:0]
+Creating decoders for process `\third_party_example_ip.$soc_ip_secure_wrapper.sv:129$proc$23'.
+     1/2: $2\rdata[31:0]
+     2/2: $1\rdata[31:0]
+Creating decoders for process `\access_control_checker.$soc_ip_secure_wrapper.sv:97$proc$17'.
+     1/2: $2\allow[0:0]
+     2/2: $1\allow[0:0]
+Creating decoders for process `\soc_ip_secure_wrapper.$soc_ip_secure_wrapper.sv:62$proc$10'.
+     1/4: $0\violation_pulse[0:0]
+     2/4: $0\last_violation_master[3:0]
+     3/4: $0\last_violation_addr[7:0]
+     4/4: $0\violation_count[31:0]
+
+[1m[36m3.2.8. [0m[1m[37mExecuting PROC_DLATCH pass (convert process syncs to latches).
+[0mNo latch inferred for signal `\third_party_example_ip.\rdata' from process `\third_party_example_ip.$soc_ip_secure_wrapper.sv:129$proc$23'.
+No latch inferred for signal `\access_control_checker.\allow' from process `\access_control_checker.$soc_ip_secure_wrapper.sv:97$proc$17'.
+
+[1m[36m3.2.9. [0m[1m[37mExecuting PROC_DFF pass (convert process syncs to FFs).
+[0mCreating register for signal `\third_party_example_ip.\control_reg' using process `\third_party_example_ip.$soc_ip_secure_wrapper.sv:142$proc$26'.
+  created $adff cell `$procdff$71' with positive edge clock and positive level reset.
+Creating register for signal `\third_party_example_ip.\secret_reg' using process `\third_party_example_ip.$soc_ip_secure_wrapper.sv:142$proc$26'.
+  created $adff cell `$procdff$76' with positive edge clock and positive level reset.
+Creating register for signal `\soc_ip_secure_wrapper.\violation_pulse' using process `\soc_ip_secure_wrapper.$soc_ip_secure_wrapper.sv:62$proc$10'.
+  created $adff cell `$procdff$81' with positive edge clock and positive level reset.
+Creating register for signal `\soc_ip_secure_wrapper.\violation_count' using process `\soc_ip_secure_wrapper.$soc_ip_secure_wrapper.sv:62$proc$10'.
+  created $adff cell `$procdff$86' with positive edge clock and positive level reset.
+Creating register for signal `\soc_ip_secure_wrapper.\last_violation_addr' using process `\soc_ip_secure_wrapper.$soc_ip_secure_wrapper.sv:62$proc$10'.
+  created $adff cell `$procdff$91' with positive edge clock and positive level reset.
+Creating register for signal `\soc_ip_secure_wrapper.\last_violation_master' using process `\soc_ip_secure_wrapper.$soc_ip_secure_wrapper.sv:62$proc$10'.
+  created $adff cell `$procdff$96' with positive edge clock and positive level reset.
+
+[1m[36m3.2.10. [0m[1m[37mExecuting PROC_MEMWR pass (convert process memory writes to cells).
+[0m
+[1m[36m3.2.11. [0m[1m[37mExecuting PROC_CLEAN pass (remove empty switches from decision trees).
+[0mFound and cleaned up 2 empty switches in `\third_party_example_ip.$soc_ip_secure_wrapper.sv:142$proc$26'.
+Removing empty process `third_party_example_ip.$soc_ip_secure_wrapper.sv:142$proc$26'.
+Found and cleaned up 2 empty switches in `\third_party_example_ip.$soc_ip_secure_wrapper.sv:129$proc$23'.
+Removing empty process `third_party_example_ip.$soc_ip_secure_wrapper.sv:129$proc$23'.
+Found and cleaned up 2 empty switches in `\access_control_checker.$soc_ip_secure_wrapper.sv:97$proc$17'.
+Removing empty process `access_control_checker.$soc_ip_secure_wrapper.sv:97$proc$17'.
+Found and cleaned up 1 empty switch in `\soc_ip_secure_wrapper.$soc_ip_secure_wrapper.sv:62$proc$10'.
+Removing empty process `soc_ip_secure_wrapper.$soc_ip_secure_wrapper.sv:62$proc$10'.
+Cleaned up 7 empty switches.
+
+[1m[36m3.2.12. [0m[1m[37mExecuting OPT_EXPR pass (perform const folding).
+[0mOptimizing module third_party_example_ip.
+<suppressed ~5 debug messages>
+Optimizing module access_control_checker.
+<suppressed ~1 debug messages>
+Optimizing module soc_ip_secure_wrapper.
+<suppressed ~8 debug messages>
+
+[1m[36m3.3. [0m[1m[37mExecuting OPT_EXPR pass (perform const folding).
+[0mOptimizing module third_party_example_ip.
+Optimizing module access_control_checker.
+Optimizing module soc_ip_secure_wrapper.
+
+[1m[36m3.4. [0m[1m[37mExecuting CHECK pass (checking for obvious problems).
+[0mChecking module third_party_example_ip...
+Checking module access_control_checker...
+Checking module soc_ip_secure_wrapper...
+Found and reported 0 problems.
+
+[1m[36m3.5. [0m[1m[37mExecuting OPT_CLEAN pass (remove unused cells and wires).
+[0mFinding unused cells or wires in module \third_party_example_ip..
+Finding unused cells or wires in module \access_control_checker..
+Finding unused cells or wires in module \soc_ip_secure_wrapper..
+Removed 8 unused cells and 42 unused wires.
+<suppressed ~11 debug messages>
+
+[1m[36m3.6. [0m[1m[37mExecuting OPT pass (performing simple optimizations).
+[0m
+[1m[36m3.6.1. [0m[1m[37mExecuting OPT_EXPR pass (perform const folding).
+[0mOptimizing module third_party_example_ip.
+Optimizing module access_control_checker.
+Optimizing module soc_ip_secure_wrapper.
+
+[1m[36m3.6.2. [0m[1m[37mExecuting OPT_MERGE pass (detect identical cells).
+[0mFinding identical cells in module `\third_party_example_ip'.
+Computing hashes of 18 cells of `\third_party_example_ip'.
+Finding duplicate cells in `\third_party_example_ip'.
+Computing hashes of 16 cells of `\third_party_example_ip'.
+Finding duplicate cells in `\third_party_example_ip'.
+<suppressed ~6 debug messages>
+Finding identical cells in module `\access_control_checker'.
+Computing hashes of 13 cells of `\access_control_checker'.
+Finding duplicate cells in `\access_control_checker'.
+Finding identical cells in module `\soc_ip_secure_wrapper'.
+Computing hashes of 23 cells of `\soc_ip_secure_wrapper'.
+Finding duplicate cells in `\soc_ip_secure_wrapper'.
+Computing hashes of 20 cells of `\soc_ip_secure_wrapper'.
+Finding duplicate cells in `\soc_ip_secure_wrapper'.
+Computing hashes of 19 cells of `\soc_ip_secure_wrapper'.
+Finding duplicate cells in `\soc_ip_secure_wrapper'.
+<suppressed ~12 debug messages>
+Removed a total of 6 cells.
+
+[1m[36m3.6.3. [0m[1m[37mExecuting OPT_MUXTREE pass (detect dead branches in mux trees).
+[0mRunning muxtree optimizer on module \third_party_example_ip..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$45.
+Running muxtree optimizer on module \access_control_checker..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$56.
+Running muxtree optimizer on module \soc_ip_secure_wrapper..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 2 multiplexer ports.
+<suppressed ~25 debug messages>
+
+[1m[36m3.6.4. [0m[1m[37mExecuting OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+[0m  Optimizing cells in module \third_party_example_ip.
+  Optimizing cells in module \access_control_checker.
+  Optimizing cells in module \soc_ip_secure_wrapper.
+Performed a total of 0 changes.
+
+[1m[36m3.6.5. [0m[1m[37mExecuting OPT_MERGE pass (detect identical cells).
+[0mFinding identical cells in module `\third_party_example_ip'.
+Computing hashes of 15 cells of `\third_party_example_ip'.
+Finding duplicate cells in `\third_party_example_ip'.
+Finding identical cells in module `\access_control_checker'.
+Computing hashes of 12 cells of `\access_control_checker'.
+Finding duplicate cells in `\access_control_checker'.
+Finding identical cells in module `\soc_ip_secure_wrapper'.
+Computing hashes of 19 cells of `\soc_ip_secure_wrapper'.
+Finding duplicate cells in `\soc_ip_secure_wrapper'.
+Removed a total of 0 cells.
+
+[1m[36m3.6.6. [0m[1m[37mExecuting OPT_DFF pass (perform DFF optimizations).
+[0m
+[1m[36m3.6.7. [0m[1m[37mExecuting OPT_CLEAN pass (remove unused cells and wires).
+[0mFinding unused cells or wires in module \third_party_example_ip..
+Finding unused cells or wires in module \access_control_checker..
+Finding unused cells or wires in module \soc_ip_secure_wrapper..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~3 debug messages>
+
+[1m[36m3.6.8. [0m[1m[37mExecuting OPT_EXPR pass (perform const folding).
+[0mOptimizing module third_party_example_ip.
+Optimizing module access_control_checker.
+Optimizing module soc_ip_secure_wrapper.
+
+[1m[36m3.6.9. [0m[1m[37mRerunning OPT passes. (Maybe there is more to do..)
+[0m
+[1m[36m3.6.10. [0m[1m[37mExecuting OPT_MUXTREE pass (detect dead branches in mux trees).
+[0mRunning muxtree optimizer on module \third_party_example_ip..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \access_control_checker..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_ip_secure_wrapper..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~23 debug messages>
+
+[1m[36m3.6.11. [0m[1m[37mExecuting OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+[0m  Optimizing cells in module \third_party_example_ip.
+  Optimizing cells in module \access_control_checker.
+  Optimizing cells in module \soc_ip_secure_wrapper.
+Performed a total of 0 changes.
+
+[1m[36m3.6.12. [0m[1m[37mExecuting OPT_MERGE pass (detect identical cells).
+[0mFinding identical cells in module `\third_party_example_ip'.
+Computing hashes of 15 cells of `\third_party_example_ip'.
+Finding duplicate cells in `\third_party_example_ip'.
+Finding identical cells in module `\access_control_checker'.
+Computing hashes of 12 cells of `\access_control_checker'.
+Finding duplicate cells in `\access_control_checker'.
+Finding identical cells in module `\soc_ip_secure_wrapper'.
+Computing hashes of 19 cells of `\soc_ip_secure_wrapper'.
+Finding duplicate cells in `\soc_ip_secure_wrapper'.
+Removed a total of 0 cells.
+
+[1m[36m3.6.13. [0m[1m[37mExecuting OPT_DFF pass (perform DFF optimizations).
+[0m
+[1m[36m3.6.14. [0m[1m[37mExecuting OPT_CLEAN pass (remove unused cells and wires).
+[0mFinding unused cells or wires in module \third_party_example_ip..
+Finding unused cells or wires in module \access_control_checker..
+Finding unused cells or wires in module \soc_ip_secure_wrapper..
+
+[1m[36m3.6.15. [0m[1m[37mExecuting OPT_EXPR pass (perform const folding).
+[0mOptimizing module third_party_example_ip.
+Optimizing module access_control_checker.
+Optimizing module soc_ip_secure_wrapper.
+
+[1m[36m3.6.16. [0m[1m[37mFinished fast OPT passes. (There is nothing left to do.)
+[0m
+[1m[36m3.7. [0m[1m[37mExecuting FSM pass (extract and optimize FSM).
+[0m
+[1m[36m3.7.1. [0m[1m[37mExecuting FSM_DETECT pass (finding FSMs in design).
+[0m
+[1m[36m3.7.2. [0m[1m[37mExecuting FSM_EXTRACT pass (extracting FSM from design).
+[0m
+[1m[36m3.7.3. [0m[1m[37mExecuting FSM_OPT pass (simple optimizations of FSMs).
+[0m
+[1m[36m3.7.4. [0m[1m[37mExecuting OPT_CLEAN pass (remove unused cells and wires).
+[0mFinding unused cells or wires in module \third_party_example_ip..
+Finding unused cells or wires in module \access_control_checker..
+Finding unused cells or wires in module \soc_ip_secure_wrapper..
+
+[1m[36m3.7.5. [0m[1m[37mExecuting FSM_OPT pass (simple optimizations of FSMs).
+[0m
+[1m[36m3.7.6. [0m[1m[37mExecuting FSM_RECODE pass (re-assigning FSM state encoding).
+[0m
+[1m[36m3.7.7. [0m[1m[37mExecuting FSM_INFO pass (dumping all available information on FSM cells).
+[0m
+[1m[36m3.7.8. [0m[1m[37mExecuting FSM_MAP pass (mapping FSMs to basic logic).
+[0m
+[1m[36m3.8. [0m[1m[37mExecuting OPT pass (performing simple optimizations).
+[0m
+[1m[36m3.8.1. [0m[1m[37mExecuting OPT_EXPR pass (perform const folding).
+[0mOptimizing module third_party_example_ip.
+Optimizing module access_control_checker.
+Optimizing module soc_ip_secure_wrapper.
+
+[1m[36m3.8.2. [0m[1m[37mExecuting OPT_MERGE pass (detect identical cells).
+[0mFinding identical cells in module `\third_party_example_ip'.
+Computing hashes of 15 cells of `\third_party_example_ip'.
+Finding duplicate cells in `\third_party_example_ip'.
+Finding identical cells in module `\access_control_checker'.
+Computing hashes of 12 cells of `\access_control_checker'.
+Finding duplicate cells in `\access_control_checker'.
+Finding identical cells in module `\soc_ip_secure_wrapper'.
+Computing hashes of 19 cells of `\soc_ip_secure_wrapper'.
+Finding duplicate cells in `\soc_ip_secure_wrapper'.
+Removed a total of 0 cells.
+
+[1m[36m3.8.3. [0m[1m[37mExecuting OPT_MUXTREE pass (detect dead branches in mux trees).
+[0mRunning muxtree optimizer on module \third_party_example_ip..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \access_control_checker..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_ip_secure_wrapper..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~23 debug messages>
+
+[1m[36m3.8.4. [0m[1m[37mExecuting OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+[0m  Optimizing cells in module \third_party_example_ip.
+  Optimizing cells in module \access_control_checker.
+  Optimizing cells in module \soc_ip_secure_wrapper.
+Performed a total of 0 changes.
+
+[1m[36m3.8.5. [0m[1m[37mExecuting OPT_MERGE pass (detect identical cells).
+[0mFinding identical cells in module `\third_party_example_ip'.
+Computing hashes of 15 cells of `\third_party_example_ip'.
+Finding duplicate cells in `\third_party_example_ip'.
+Finding identical cells in module `\access_control_checker'.
+Computing hashes of 12 cells of `\access_control_checker'.
+Finding duplicate cells in `\access_control_checker'.
+Finding identical cells in module `\soc_ip_secure_wrapper'.
+Computing hashes of 19 cells of `\soc_ip_secure_wrapper'.
+Finding duplicate cells in `\soc_ip_secure_wrapper'.
+Removed a total of 0 cells.
+
+[1m[36m3.8.6. [0m[1m[37mExecuting OPT_DFF pass (perform DFF optimizations).
+[0mAdding EN signal on $procdff$76 ($adff) from module third_party_example_ip (D = \wdata, Q = \secret_reg).
+Adding EN signal on $procdff$71 ($adff) from module third_party_example_ip (D = \wdata, Q = \control_reg).
+Adding EN signal on $procdff$91 ($adff) from module soc_ip_secure_wrapper (D = \paddr, Q = \last_violation_addr).
+Adding EN signal on $procdff$96 ($adff) from module soc_ip_secure_wrapper (D = \pmaster, Q = \last_violation_master).
+Adding EN signal on $procdff$86 ($adff) from module soc_ip_secure_wrapper (D = $soc_ip_secure_wrapper.sv:71$add$16_Y, Q = \violation_count).
+
+[1m[36m3.8.7. [0m[1m[37mExecuting OPT_CLEAN pass (remove unused cells and wires).
+[0mFinding unused cells or wires in module \third_party_example_ip..
+Finding unused cells or wires in module \access_control_checker..
+Finding unused cells or wires in module \soc_ip_secure_wrapper..
+Removed 7 unused cells and 7 unused wires.
+<suppressed ~9 debug messages>
+
+[1m[36m3.8.8. [0m[1m[37mExecuting OPT_EXPR pass (perform const folding).
+[0mOptimizing module third_party_example_ip.
+Optimizing module access_control_checker.
+Optimizing module soc_ip_secure_wrapper.
+
+[1m[36m3.8.9. [0m[1m[37mRerunning OPT passes. (Maybe there is more to do..)
+[0m
+[1m[36m3.8.10. [0m[1m[37mExecuting OPT_MUXTREE pass (detect dead branches in mux trees).
+[0mRunning muxtree optimizer on module \third_party_example_ip..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \access_control_checker..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_ip_secure_wrapper..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+[1m[36m3.8.11. [0m[1m[37mExecuting OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+[0m  Optimizing cells in module \third_party_example_ip.
+  Optimizing cells in module \access_control_checker.
+  Optimizing cells in module \soc_ip_secure_wrapper.
+Performed a total of 0 changes.
+
+[1m[36m3.8.12. [0m[1m[37mExecuting OPT_MERGE pass (detect identical cells).
+[0mFinding identical cells in module `\third_party_example_ip'.
+Computing hashes of 13 cells of `\third_party_example_ip'.
+Finding duplicate cells in `\third_party_example_ip'.
+Finding identical cells in module `\access_control_checker'.
+Computing hashes of 12 cells of `\access_control_checker'.
+Finding duplicate cells in `\access_control_checker'.
+Finding identical cells in module `\soc_ip_secure_wrapper'.
+Computing hashes of 16 cells of `\soc_ip_secure_wrapper'.
+Finding duplicate cells in `\soc_ip_secure_wrapper'.
+Removed a total of 0 cells.
+
+[1m[36m3.8.13. [0m[1m[37mExecuting OPT_DFF pass (perform DFF optimizations).
+[0m
+[1m[36m3.8.14. [0m[1m[37mExecuting OPT_CLEAN pass (remove unused cells and wires).
+[0mFinding unused cells or wires in module \third_party_example_ip..
+Finding unused cells or wires in module \access_control_checker..
+Finding unused cells or wires in module \soc_ip_secure_wrapper..
+
+[1m[36m3.8.15. [0m[1m[37mExecuting OPT_EXPR pass (perform const folding).
+[0mOptimizing module third_party_example_ip.
+Optimizing module access_control_checker.
+Optimizing module soc_ip_secure_wrapper.
+
+[1m[36m3.8.16. [0m[1m[37mFinished fast OPT passes. (There is nothing left to do.)
+[0m
+[1m[36m3.9. [0m[1m[37mExecuting WREDUCE pass (reducing word size of cells).
+[0mRemoved top 4 bits (of 8) from port B of cell third_party_example_ip.$procmux$41_CMP0 ($eq).
+Removed top 4 bits (of 8) from port B of cell third_party_example_ip.$procmux$42_CMP0 ($eq).
+Removed top 5 bits (of 8) from port B of cell third_party_example_ip.$procmux$43_CMP0 ($eq).
+Removed top 1 bits (of 2) from port B of cell access_control_checker.$soc_ip_secure_wrapper.sv:102$ge$21 ($ge).
+Removed top 4 bits (of 8) from port B of cell access_control_checker.$procmux$53_CMP0 ($eq).
+Removed top 4 bits (of 8) from port B of cell access_control_checker.$procmux$54_CMP0 ($eq).
+Removed top 5 bits (of 8) from port B of cell access_control_checker.$procmux$55_CMP1 ($eq).
+
+[1m[36m3.10. [0m[1m[37mExecuting PEEPOPT pass (run peephole optimizers).
+[0m
+[1m[36m3.11. [0m[1m[37mExecuting OPT_CLEAN pass (remove unused cells and wires).
+[0mFinding unused cells or wires in module \third_party_example_ip..
+Finding unused cells or wires in module \access_control_checker..
+Finding unused cells or wires in module \soc_ip_secure_wrapper..
+
+[1m[36m3.12. [0m[1m[37mExecuting ALUMACC pass (create $alu and $macc cells).
+[0mExtracting $alu and $macc cells in module third_party_example_ip:
+  created 0 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module access_control_checker:
+  creating $alu model for $soc_ip_secure_wrapper.sv:102$ge$21 ($ge): new $alu
+  creating $alu cell for $soc_ip_secure_wrapper.sv:102$ge$21: $auto$alumacc.cc:578:replace_alu$107
+  created 1 $alu and 0 $macc cells.
+Extracting $alu and $macc cells in module soc_ip_secure_wrapper:
+  creating $macc model for $soc_ip_secure_wrapper.sv:71$add$16 ($add).
+  creating $alu model for $macc $soc_ip_secure_wrapper.sv:71$add$16.
+  creating $alu cell for $soc_ip_secure_wrapper.sv:71$add$16: $auto$alumacc.cc:578:replace_alu$120
+  created 1 $alu and 0 $macc cells.
+
+[1m[36m3.13. [0m[1m[37mExecuting SHARE pass (SAT-based resource sharing).
+[0m
+[1m[36m3.14. [0m[1m[37mExecuting OPT pass (performing simple optimizations).
+[0m
+[1m[36m3.14.1. [0m[1m[37mExecuting OPT_EXPR pass (perform const folding).
+[0mOptimizing module third_party_example_ip.
+Optimizing module access_control_checker.
+Optimizing module soc_ip_secure_wrapper.
+
+[1m[36m3.14.2. [0m[1m[37mExecuting OPT_MERGE pass (detect identical cells).
+[0mFinding identical cells in module `\third_party_example_ip'.
+Computing hashes of 13 cells of `\third_party_example_ip'.
+Finding duplicate cells in `\third_party_example_ip'.
+Finding identical cells in module `\access_control_checker'.
+Computing hashes of 17 cells of `\access_control_checker'.
+Finding duplicate cells in `\access_control_checker'.
+Finding identical cells in module `\soc_ip_secure_wrapper'.
+Computing hashes of 16 cells of `\soc_ip_secure_wrapper'.
+Finding duplicate cells in `\soc_ip_secure_wrapper'.
+Removed a total of 0 cells.
+
+[1m[36m3.14.3. [0m[1m[37mExecuting OPT_MUXTREE pass (detect dead branches in mux trees).
+[0mRunning muxtree optimizer on module \third_party_example_ip..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \access_control_checker..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_ip_secure_wrapper..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+[1m[36m3.14.4. [0m[1m[37mExecuting OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+[0m  Optimizing cells in module \third_party_example_ip.
+  Optimizing cells in module \access_control_checker.
+  Optimizing cells in module \soc_ip_secure_wrapper.
+Performed a total of 0 changes.
+
+[1m[36m3.14.5. [0m[1m[37mExecuting OPT_MERGE pass (detect identical cells).
+[0mFinding identical cells in module `\third_party_example_ip'.
+Computing hashes of 13 cells of `\third_party_example_ip'.
+Finding duplicate cells in `\third_party_example_ip'.
+Finding identical cells in module `\access_control_checker'.
+Computing hashes of 17 cells of `\access_control_checker'.
+Finding duplicate cells in `\access_control_checker'.
+Finding identical cells in module `\soc_ip_secure_wrapper'.
+Computing hashes of 16 cells of `\soc_ip_secure_wrapper'.
+Finding duplicate cells in `\soc_ip_secure_wrapper'.
+Removed a total of 0 cells.
+
+[1m[36m3.14.6. [0m[1m[37mExecuting OPT_DFF pass (perform DFF optimizations).
+[0m
+[1m[36m3.14.7. [0m[1m[37mExecuting OPT_CLEAN pass (remove unused cells and wires).
+[0mFinding unused cells or wires in module \third_party_example_ip..
+Finding unused cells or wires in module \access_control_checker..
+Finding unused cells or wires in module \soc_ip_secure_wrapper..
+Removed 0 unused cells and 1 unused wires.
+<suppressed ~1 debug messages>
+
+[1m[36m3.14.8. [0m[1m[37mExecuting OPT_EXPR pass (perform const folding).
+[0mOptimizing module third_party_example_ip.
+Optimizing module access_control_checker.
+Optimizing module soc_ip_secure_wrapper.
+
+[1m[36m3.14.9. [0m[1m[37mRerunning OPT passes. (Maybe there is more to do..)
+[0m
+[1m[36m3.14.10. [0m[1m[37mExecuting OPT_MUXTREE pass (detect dead branches in mux trees).
+[0mRunning muxtree optimizer on module \third_party_example_ip..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \access_control_checker..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_ip_secure_wrapper..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~11 debug messages>
+
+[1m[36m3.14.11. [0m[1m[37mExecuting OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+[0m  Optimizing cells in module \third_party_example_ip.
+  Optimizing cells in module \access_control_checker.
+  Optimizing cells in module \soc_ip_secure_wrapper.
+Performed a total of 0 changes.
+
+[1m[36m3.14.12. [0m[1m[37mExecuting OPT_MERGE pass (detect identical cells).
+[0mFinding identical cells in module `\third_party_example_ip'.
+Computing hashes of 13 cells of `\third_party_example_ip'.
+Finding duplicate cells in `\third_party_example_ip'.
+Finding identical cells in module `\access_control_checker'.
+Computing hashes of 17 cells of `\access_control_checker'.
+Finding duplicate cells in `\access_control_checker'.
+Finding identical cells in module `\soc_ip_secure_wrapper'.
+Computing hashes of 16 cells of `\soc_ip_secure_wrapper'.
+Finding duplicate cells in `\soc_ip_secure_wrapper'.
+Removed a total of 0 cells.
+
+[1m[36m3.14.13. [0m[1m[37mExecuting OPT_DFF pass (perform DFF optimizations).
+[0m
+[1m[36m3.14.14. [0m[1m[37mExecuting OPT_CLEAN pass (remove unused cells and wires).
+[0mFinding unused cells or wires in module \third_party_example_ip..
+Finding unused cells or wires in module \access_control_checker..
+Finding unused cells or wires in module \soc_ip_secure_wrapper..
+
+[1m[36m3.14.15. [0m[1m[37mExecuting OPT_EXPR pass (perform const folding).
+[0mOptimizing module third_party_example_ip.
+Optimizing module access_control_checker.
+Optimizing module soc_ip_secure_wrapper.
+
+[1m[36m3.14.16. [0m[1m[37mFinished fast OPT passes. (There is nothing left to do.)
+[0m
+[1m[36m3.15. [0m[1m[37mExecuting MEMORY pass.
+[0m
+[1m[36m3.15.1. [0m[1m[37mExecuting OPT_MEM pass (optimize memories).
+[0mPerformed a total of 0 transformations.
+
+[1m[36m3.15.2. [0m[1m[37mExecuting OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+[0mPerformed a total of 0 transformations.
+
+[1m[36m3.15.3. [0m[1m[37mExecuting OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+[0m
+[1m[36m3.15.4. [0m[1m[37mExecuting MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+[0m
+[1m[36m3.15.5. [0m[1m[37mExecuting MEMORY_DFF pass (merging $dff cells to $memrd).
+[0m
+[1m[36m3.15.6. [0m[1m[37mExecuting OPT_CLEAN pass (remove unused cells and wires).
+[0mFinding unused cells or wires in module \third_party_example_ip..
+Finding unused cells or wires in module \access_control_checker..
+Finding unused cells or wires in module \soc_ip_secure_wrapper..
+
+[1m[36m3.15.7. [0m[1m[37mExecuting MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+[0m
+[1m[36m3.15.8. [0m[1m[37mExecuting OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+[0mPerformed a total of 0 transformations.
+
+[1m[36m3.15.9. [0m[1m[37mExecuting OPT_CLEAN pass (remove unused cells and wires).
+[0mFinding unused cells or wires in module \third_party_example_ip..
+Finding unused cells or wires in module \access_control_checker..
+Finding unused cells or wires in module \soc_ip_secure_wrapper..
+
+[1m[36m3.15.10. [0m[1m[37mExecuting MEMORY_COLLECT pass (generating $mem cells).
+[0m
+[1m[36m3.16. [0m[1m[37mExecuting OPT_CLEAN pass (remove unused cells and wires).
+[0mFinding unused cells or wires in module \third_party_example_ip..
+Finding unused cells or wires in module \access_control_checker..
+Finding unused cells or wires in module \soc_ip_secure_wrapper..
+
+[1m[36m3.17. [0m[1m[37mExecuting OPT pass (performing simple optimizations).
+[0m
+[1m[36m3.17.1. [0m[1m[37mExecuting OPT_EXPR pass (perform const folding).
+[0mOptimizing module third_party_example_ip.
+Optimizing module access_control_checker.
+<suppressed ~1 debug messages>
+Optimizing module soc_ip_secure_wrapper.
+<suppressed ~1 debug messages>
+
+[1m[36m3.17.2. [0m[1m[37mExecuting OPT_MERGE pass (detect identical cells).
+[0mFinding identical cells in module `\third_party_example_ip'.
+Computing hashes of 13 cells of `\third_party_example_ip'.
+Finding duplicate cells in `\third_party_example_ip'.
+Finding identical cells in module `\access_control_checker'.
+Computing hashes of 17 cells of `\access_control_checker'.
+Finding duplicate cells in `\access_control_checker'.
+Finding identical cells in module `\soc_ip_secure_wrapper'.
+Computing hashes of 16 cells of `\soc_ip_secure_wrapper'.
+Finding duplicate cells in `\soc_ip_secure_wrapper'.
+Removed a total of 0 cells.
+
+[1m[36m3.17.3. [0m[1m[37mExecuting OPT_DFF pass (perform DFF optimizations).
+[0m
+[1m[36m3.17.4. [0m[1m[37mExecuting OPT_CLEAN pass (remove unused cells and wires).
+[0mFinding unused cells or wires in module \third_party_example_ip..
+Finding unused cells or wires in module \access_control_checker..
+Finding unused cells or wires in module \soc_ip_secure_wrapper..
+
+[1m[36m3.17.5. [0m[1m[37mFinished fast OPT passes.
+[0m
+[1m[36m3.18. [0m[1m[37mExecuting MEMORY_MAP pass (converting memories to logic and flip-flops).
+[0m
+[1m[36m3.19. [0m[1m[37mExecuting OPT pass (performing simple optimizations).
+[0m
+[1m[36m3.19.1. [0m[1m[37mExecuting OPT_EXPR pass (perform const folding).
+[0mOptimizing module third_party_example_ip.
+Optimizing module access_control_checker.
+Optimizing module soc_ip_secure_wrapper.
+
+[1m[36m3.19.2. [0m[1m[37mExecuting OPT_MERGE pass (detect identical cells).
+[0mFinding identical cells in module `\third_party_example_ip'.
+Computing hashes of 13 cells of `\third_party_example_ip'.
+Finding duplicate cells in `\third_party_example_ip'.
+Finding identical cells in module `\access_control_checker'.
+Computing hashes of 17 cells of `\access_control_checker'.
+Finding duplicate cells in `\access_control_checker'.
+Finding identical cells in module `\soc_ip_secure_wrapper'.
+Computing hashes of 16 cells of `\soc_ip_secure_wrapper'.
+Finding duplicate cells in `\soc_ip_secure_wrapper'.
+Removed a total of 0 cells.
+
+[1m[36m3.19.3. [0m[1m[37mExecuting OPT_MUXTREE pass (detect dead branches in mux trees).
+[0mRunning muxtree optimizer on module \third_party_example_ip..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \access_control_checker..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \soc_ip_secure_wrapper..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~9 debug messages>
+
+[1m[36m3.19.4. [0m[1m[37mExecuting OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+[0m  Optimizing cells in module \third_party_example_ip.
+  Optimizing cells in module \access_control_checker.
+  Optimizing cells in module \soc_ip_secure_wrapper.
+Performed a total of 0 changes.
+
+[1m[36m3.19.5. [0m[1m[37mExecuting OPT_MERGE pass (detect identical cells).
+[0mFinding identical cells in module `\third_party_example_ip'.
+Computing hashes of 13 cells of `\third_party_example_ip'.
+Finding duplicate cells in `\third_party_example_ip'.
+Finding identical cells in module `\access_control_checker'.
+Computing hashes of 17 cells of `\access_control_checker'.
+Finding duplicate cells in `\access_control_checker'.
+Finding identical cells in module `\soc_ip_secure_wrapper'.
+Computing hashes of 16 cells of `\soc_ip_secure_wrapper'.
+Finding duplicate cells in `\soc_ip_secure_wrapper'.
+Removed a total of 0 cells.
+
+[1m[36m3.19.6. [0m[1m[37mExecuting OPT_SHARE pass.
+[0m
+[1m[36m3.19.7. [0m[1m[37mExecuting OPT_DFF pass (perform DFF optimizations).
+[0m
+[1m[36m3.19.8. [0m[1m[37mExecuting OPT_CLEAN pass (remove unused cells and wires).
+[0mFinding unused cells or wires in module \third_party_example_ip..
+Finding unused cells or wires in module \access_control_checker..
+Finding unused cells or wires in module \soc_ip_secure_wrapper..
+
+[1m[36m3.19.9. [0m[1m[37mExecuting OPT_EXPR pass (perform const folding).
+[0mOptimizing module third_party_example_ip.
+Optimizing module access_control_checker.
+Optimizing module soc_ip_secure_wrapper.
+
+[1m[36m3.19.10. [0m[1m[37mFinished fast OPT passes. (There is nothing left to do.)
+[0m
+[1m[36m3.20. [0m[1m[37mExecuting TECHMAP pass (map to technology primitives).
+[0m
+[1m[36m3.20.1. [0m[1m[37mExecuting Verilog-2005 frontend: /share/techmap.v
+[0mParsing Verilog input from `/share/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+[1m[36m3.20.2. [0m[1m[37mContinuing TECHMAP pass.
+[0mUsing extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $logic_not.
+Using template $paramod$6a42b6fefed750f8a1c58eab59479d960557103c\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $adff.
+Using extmapper simplemap for cells of type $xor.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod$ba698a254f9a5947e85cbe7beae6b161eefc5386\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $pmux.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~549 debug messages>
+
+[1m[36m3.21. [0m[1m[37mExecuting OPT pass (performing simple optimizations).
+[0m
+[1m[36m3.21.1. [0m[1m[37mExecuting OPT_EXPR pass (perform const folding).
+[0mOptimizing module third_party_example_ip.
+<suppressed ~137 debug messages>
+Optimizing module access_control_checker.
+<suppressed ~46 debug messages>
+Optimizing module soc_ip_secure_wrapper.
+<suppressed ~279 debug messages>
+
+[1m[36m3.21.2. [0m[1m[37mExecuting OPT_MERGE pass (detect identical cells).
+[0mFinding identical cells in module `\third_party_example_ip'.
+Computing hashes of 283 cells of `\third_party_example_ip'.
+Finding duplicate cells in `\third_party_example_ip'.
+Computing hashes of 272 cells of `\third_party_example_ip'.
+Finding duplicate cells in `\third_party_example_ip'.
+Computing hashes of 269 cells of `\third_party_example_ip'.
+Finding duplicate cells in `\third_party_example_ip'.
+<suppressed ~42 debug messages>
+Finding identical cells in module `\access_control_checker'.
+Computing hashes of 64 cells of `\access_control_checker'.
+Finding duplicate cells in `\access_control_checker'.
+Computing hashes of 49 cells of `\access_control_checker'.
+Finding duplicate cells in `\access_control_checker'.
+Computing hashes of 46 cells of `\access_control_checker'.
+Finding duplicate cells in `\access_control_checker'.
+<suppressed ~54 debug messages>
+Finding identical cells in module `\soc_ip_secure_wrapper'.
+Computing hashes of 208 cells of `\soc_ip_secure_wrapper'.
+Finding duplicate cells in `\soc_ip_secure_wrapper'.
+Computing hashes of 207 cells of `\soc_ip_secure_wrapper'.
+Finding duplicate cells in `\soc_ip_secure_wrapper'.
+<suppressed ~3 debug messages>
+Removed a total of 33 cells.
+
+[1m[36m3.21.3. [0m[1m[37mExecuting OPT_DFF pass (perform DFF optimizations).
+[0m
+[1m[36m3.21.4. [0m[1m[37mExecuting OPT_CLEAN pass (remove unused cells and wires).
+[0mFinding unused cells or wires in module \third_party_example_ip..
+Finding unused cells or wires in module \access_control_checker..
+Finding unused cells or wires in module \soc_ip_secure_wrapper..
+Removed 37 unused cells and 282 unused wires.
+<suppressed ~40 debug messages>
+
+[1m[36m3.21.5. [0m[1m[37mFinished fast OPT passes.
+[0m
+[1m[36m3.22. [0m[1m[37mExecuting HIERARCHY pass (managing design hierarchy).
+[0mAttribute `top' found on module `soc_ip_secure_wrapper'. Setting top module to soc_ip_secure_wrapper.
+
+[1m[36m3.22.1. [0m[1m[37mAnalyzing design hierarchy..
+[0mTop module:  \soc_ip_secure_wrapper
+Used module:     \third_party_example_ip
+Used module:     \access_control_checker
+
+[1m[36m3.22.2. [0m[1m[37mAnalyzing design hierarchy..
+[0mTop module:  \soc_ip_secure_wrapper
+Used module:     \third_party_example_ip
+Used module:     \access_control_checker
+Removed 0 unused modules.
+
+[1m[36m3.23. [0m[1m[37mPrinting statistics.
+[0m
+=== third_party_example_ip ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      146 wires
+      357 wire bits
+       11 public wires
+      142 public wire bits
+        9 ports
+       78 port bits
+      269 cells
+       69   $_AND_
+       64   $_DFFE_PN0P_
+       64   $_MUX_
+        7   $_NOT_
+       65   $_OR_
+
+=== access_control_checker ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       44 wires
+       72 wire bits
+        5 public wires
+       13 public wire bits
+        5 ports
+       13 port bits
+       45 cells
+        6   $_AND_
+        1   $_MUX_
+       12   $_NOT_
+       26   $_OR_
+
+=== soc_ip_secure_wrapper ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       51 wires
+      289 wire bits
+       22 public wires
+      167 public wire bits
+       16 ports
+      130 port bits
+      169 cells
+       57   $_AND_
+       44   $_DFFE_PN0P_
+        1   $_DFF_PN0_
+       33   $_MUX_
+        2   $_NOT_
+        1   $_OR_
+       31   $_XOR_
+        2 submodules
+        1   access_control_checker
+        1   third_party_example_ip
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      483 soc_ip_secure_wrapper
+       45 access_control_checker
+      269 third_party_example_ip
+
+        +----------Count including submodules.
+        | 
+      241 wires
+      718 wire bits
+       38 public wires
+      322 public wire bits
+       30 ports
+      221 port bits
+        - memories
+        - memory bits
+        - processes
+      483 cells
+      132   $_AND_
+      108   $_DFFE_PN0P_
+        1   $_DFF_PN0_
+       98   $_MUX_
+       21   $_NOT_
+       92   $_OR_
+       31   $_XOR_
+        2 submodules
+        1   access_control_checker
+        1   third_party_example_ip
+
+[1m[36m3.24. [0m[1m[37mExecuting CHECK pass (checking for obvious problems).
+[0mChecking module third_party_example_ip...
+Checking module access_control_checker...
+Checking module soc_ip_secure_wrapper...
+Found and reported 0 problems.
+
+[1m[36m4. [0m[1m[37mPrinting statistics.
+[0m
+=== third_party_example_ip ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      146 wires
+      357 wire bits
+       11 public wires
+      142 public wire bits
+        9 ports
+       78 port bits
+      269 cells
+       69   $_AND_
+       64   $_DFFE_PN0P_
+       64   $_MUX_
+        7   $_NOT_
+       65   $_OR_
+
+=== access_control_checker ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       44 wires
+       72 wire bits
+        5 public wires
+       13 public wire bits
+        5 ports
+       13 port bits
+       45 cells
+        6   $_AND_
+        1   $_MUX_
+       12   $_NOT_
+       26   $_OR_
+
+=== soc_ip_secure_wrapper ===
+
+        +----------Local Count, excluding submodules.
+        | 
+       51 wires
+      289 wire bits
+       22 public wires
+      167 public wire bits
+       16 ports
+      130 port bits
+      169 cells
+       57   $_AND_
+       44   $_DFFE_PN0P_
+        1   $_DFF_PN0_
+       33   $_MUX_
+        2   $_NOT_
+        1   $_OR_
+       31   $_XOR_
+        2 submodules
+        1   access_control_checker
+        1   third_party_example_ip
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+      483 soc_ip_secure_wrapper
+       45 access_control_checker
+      269 third_party_example_ip
+
+        +----------Count including submodules.
+        | 
+      241 wires
+      718 wire bits
+       38 public wires
+      322 public wire bits
+       30 ports
+      221 port bits
+        - memories
+        - memory bits
+        - processes
+      483 cells
+      132   $_AND_
+      108   $_DFFE_PN0P_
+        1   $_DFF_PN0_
+       98   $_MUX_
+       21   $_NOT_
+       92   $_OR_
+       31   $_XOR_
+        2 submodules
+        1   access_control_checker
+        1   third_party_example_ip
+
+End of script. Logfile hash: 7dd66062d0, time: 1.42s, user: 1.46s, system: 0.00s
+Yosys 0.70+188 (git sha1 fe9ad1a83, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 19% 19x opt_expr (0 sec), 14% 3x read_verilog (0 sec), ...
+
+=== Yosys stderr ===

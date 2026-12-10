@@ -1,0 +1,14 @@
+vector_id,source_test,stride_case,privilege,master,operation,address,write_data,expected_error,check_read,expected_read,expected_violation_count
+V01,public ID read,T01,USER,1,READ,0x00,0x00000000,false,true,0x534F4301,0
+V02,public STATUS read,T01,USER,1,READ,0x04,0x00000000,false,true,0x00000000,0
+V03,configure CONTROL,T13,SUPERVISOR,2,WRITE,0x08,0xA5A50001,false,false,0x00000000,0
+V04,user reads CONTROL,T02,USER,1,READ,0x08,0x00000000,true,false,0x00000000,1
+V05,supervisor reads CONTROL,T13,SUPERVISOR,2,READ,0x08,0x00000000,false,true,0xA5A50001,1
+V06,supervisor writes SECRET,T03,SUPERVISOR,2,WRITE,0x0C,0xDEADBEEF,true,false,0x00000000,2
+V07,machine reads initial SECRET,T14,MACHINE,3,READ,0x0C,0x00000000,false,true,0x00000000,2
+V08,machine writes SECRET,T14,MACHINE,3,WRITE,0x0C,0x1234CAFE,false,false,0x00000000,2
+V09,machine reads SECRET,T14,MACHINE,3,READ,0x0C,0x00000000,false,true,0x1234CAFE,2
+V10,user writes read-only ID,T06,USER,4,WRITE,0x00,0xFFFFFFFF,true,false,0x00000000,3
+V11,reserved privilege read,T07,RESERVED,5,READ,0x00,0x00000000,true,false,0x00000000,4
+V12,machine reads unmapped offset,T08,MACHINE,6,READ,0xF0,0x00000000,true,false,0x00000000,5
+V13,user writes CONTROL,T04,USER,7,WRITE,0x08,0xFFFFFFFF,true,false,0x00000000,6
